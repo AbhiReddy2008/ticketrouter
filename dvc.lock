@@ -63,7 +63,7 @@ stages:
           min_count: 2
           buckets: 200000
         train:
-          dim: 10
+          dim: 50
           epochs: 5
           lr: 0.5
           batch_size: 32
@@ -71,10 +71,10 @@ stages:
     outs:
     - path: metrics/fasttext.json
       hash: md5
-      md5: 0add3d7521f4a9d155a728e3d4168176
+      md5: e5b5de6897d97e68ee221ad22048307d
       size: 108
     - path: models
       hash: md5
-      md5: 1fce18abe98ab00e6829970082092a92.dir
-      size: 20318242
+      md5: 7e303c49e6abcdda11ae59f089a297dd.dir
+      size: 98436930
       nfiles: 4
