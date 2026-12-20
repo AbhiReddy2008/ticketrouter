@@ -5,27 +5,27 @@ stages:
     deps:
     - path: src/prepare.py
       hash: md5
-      md5: 91f673f75367ead387991252da981a5b
-      size: 1552
+      md5: 9d37c64d3e09a1923bab43a1d8cc8139
+      size: 2849
     params:
       params.yaml:
         data:
-          source: ag_news
+          source: tickets
           test_size: 0.2
           seed: 42
     outs:
     - path: data/prepared
       hash: md5
-      md5: ea1c990c8b2e86595acc4c8181995ce5.dir
-      size: 31481335
+      md5: 9ac91afaa48633cbe793ba4bc24f61ed.dir
+      size: 9273004
       nfiles: 2
   baseline:
     cmd: python -m src.baseline
     deps:
     - path: data/prepared
       hash: md5
-      md5: ea1c990c8b2e86595acc4c8181995ce5.dir
-      size: 31481335
+      md5: 9ac91afaa48633cbe793ba4bc24f61ed.dir
+      size: 9273004
       nfiles: 2
     - path: src/baseline.py
       hash: md5
@@ -34,15 +34,15 @@ stages:
     outs:
     - path: metrics/baseline.json
       hash: md5
-      md5: dde6176e563ead50f553e87edb500b5c
-      size: 107
+      md5: 68d26e61f4dfe93f0057a3d88a83d412
+      size: 110
   train:
     cmd: python -m src.train
     deps:
     - path: data/prepared
       hash: md5
-      md5: ea1c990c8b2e86595acc4c8181995ce5.dir
-      size: 31481335
+      md5: 9ac91afaa48633cbe793ba4bc24f61ed.dir
+      size: 9273004
       nfiles: 2
     - path: src/features.py
       hash: md5
@@ -54,8 +54,8 @@ stages:
       size: 1221
     - path: src/train.py
       hash: md5
-      md5: b70716936854f970f8dd86a22dff1e85
-      size: 6042
+      md5: 4a90ad0949324e03b636d741f49193e5
+      size: 11596
     params:
       params.yaml:
         features:
@@ -64,17 +64,18 @@ stages:
           buckets: 200000
         train:
           dim: 50
-          epochs: 5
+          epochs: 10
           lr: 0.5
           batch_size: 32
           seed: 42
+          class_weighting: false
     outs:
     - path: metrics/fasttext.json
       hash: md5
-      md5: e5b5de6897d97e68ee221ad22048307d
-      size: 108
+      md5: a8da3e709e15db1c9f8d6848ae348af7
+      size: 237
     - path: models
       hash: md5
-      md5: 7e303c49e6abcdda11ae59f089a297dd.dir
-      size: 98436930
-      nfiles: 4
+      md5: 750a84fc5054b2de1ce37cd86c6247b6.dir
+      size: 81858434
+      nfiles: 5
