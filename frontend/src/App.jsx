@@ -18,6 +18,8 @@ import {
 } from "lucide-react";
 
 import ManagerDashboard from "./pages/ManagerDashboard";
+import AllTickets from "./pages/AllTickets";
+import SubmitTicket from "./pages/SubmitTicket";
 
 import "./App.css";
 
@@ -195,13 +197,17 @@ function App() {
           </div>
 
           {role === "Manager" && activePage === "Overview" ? (
-  <ManagerDashboard />
-) : (
-  <div className="placeholder-panel">
-    <h3>{activePage}</h3>
-    <p>This workspace section will be implemented in the next development phase.</p>
-  </div>
-)}
+            <ManagerDashboard />
+          ) : activePage === "All Tickets" && (role === "Manager" || role === "Agent") ? (
+            <AllTickets />
+          ) : role === "Customer" && activePage === "Submit Ticket" ? (
+            <SubmitTicket />
+          ) : (
+            <div className="placeholder-panel">
+              <h3>{activePage}</h3>
+              <p>This workspace section will be implemented in the next development phase.</p>
+            </div>
+          )}
         </section>
       </main>
     </div>

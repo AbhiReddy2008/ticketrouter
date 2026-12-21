@@ -29,3 +29,8 @@ export const getTickets = async (params = {}) => {
 };
 
 export default api;
+
+export const createTicket = async (ticket) => {
+  const response = await api.post("/api/tickets", ticket);
+  return response.data;
+};
