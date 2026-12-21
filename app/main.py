@@ -1,3 +1,4 @@
+import os
 import json
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
@@ -29,7 +30,14 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=[
+        origin.strip()
+        for origin in os.getenv(
+            "TICKETROUTER_CORS_ORIGINS",
+            "http://127.0.0.1:5173,http://localhost:5173"
+        ).split(",")
+        if origin.strip()
+    ],
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
